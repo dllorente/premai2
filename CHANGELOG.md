@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — Sprint 5 — Perfil, notificaciones y bots
 
+### Added (Documentación — estructura ProjectOS)
+- `docs/` — estructura de documentación según la metodología ProjectOS: una carpeta por etapa (`F0-descubrimiento` … `F7-operacion`) con los 38 documentos (29 obligatorios), cada uno con su plantilla, cabecera de etapa/tipo/estado y un `README.md` por etapa
+- `docs/README.md` — índice con todos los documentos, su tipo y estado, y las puertas de decisión de cada etapa
+- Documentos rellenados a partir del código (estado «En curso»): arquitectura y stack, modelo de datos, API e integraciones (F3); plan de sprints, guía de desarrollo y CI/CD (F4). El resto queda en «Pendiente»
+- `README.md` — nueva sección *Documentation* y `docs/` en la estructura del proyecto
+
 ### Changed (Dev UX — probar en el móvil sin configurar nada)
 - `frontend/next.config.ts` — el navegador llama a la API en `/api/*` y Next la reenvía a FastAPI (`BACKEND_URL`, por defecto `http://localhost:8000`); `allowedDevOrigins` acepta cualquier IP de red local, `*.local` y ngrok
 - `frontend/src/lib/api.ts` — `baseURL` por defecto `/api`; se deja de usar `NEXT_PUBLIC_API_URL` (la IP fija en `.env.local` ya no hace falta y se ignora)

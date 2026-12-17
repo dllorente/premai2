@@ -91,6 +91,7 @@ premai2/
 │       ├── contexts/      # ViewModeContext (app/web mode, persisted in localStorage)
 │       ├── lib/           # API client, auth helpers, tickets API
 │       └── middleware.ts  # Route protection
+├── docs/                  # Project documentation (ProjectOS methodology, F0–F7)
 ├── infra/                 # Docker Compose
 │   └── docker-compose.yml
 ├── logs/                  # Daily rotating logs (gitignored)
@@ -114,6 +115,21 @@ premai2/
 | POST | `/promo-sources/submit` | Bearer | Submit a promo URL for AI analysis |
 | GET / PATCH | `/users/me` | Bearer | Current user profile / update `full_name` |
 | GET / PATCH | `/users/me/preferences` | Bearer | Promo types, brands and digest settings (defaults created on first read) |
+
+## Documentation
+
+Project documentation follows the [ProjectOS methodology](https://claude.ai/artifact/7s9hK8eLpshBz2oyzNCkqN): 8 stages (F0 Discovery → F7 Operations), each closed by a decision gate, and 38 documents (29 mandatory). Start at [`docs/README.md`](docs/README.md), which lists every document with its type and status.
+
+| Folder | Stage |
+|--------|-------|
+| `docs/F0-descubrimiento/` | Discovery: brief, market, Lean Canvas, feasibility |
+| `docs/F1-producto/` | Product definition: vision, PRD, personas, MVP scope, backlog |
+| `docs/F2-ux-ui/` | UX/UI design: flows, wireframes, prototype, design system |
+| `docs/F3-arquitectura/` | Technical architecture: stack, data model, API, ADRs, security/GDPR, plan |
+| `docs/F4-construccion/` | Build: sprints, dev guide, CI/CD, sprint reports |
+| `docs/F5-calidad/` | QA: test plan, test cases, UAT |
+| `docs/F6-lanzamiento/` | Launch: deploy/rollback, go-live, user help, legal texts |
+| `docs/F7-operacion/` | Operations: runbook, monitoring/SLO, incidents, retrospective |
 
 ## Development
 
