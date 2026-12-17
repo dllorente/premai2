@@ -1,6 +1,6 @@
 # Guía de desarrollo (README, convenciones, DoD)
 
-> **Etapa:** F4 · Construcción · **Tipo:** Obligatorio · **Estado:** En curso  
+> **Etapa:** F4 · Construcción · **Tipo:** Obligatorio · **Estado:** Hecho  
 > **Responsable:** David · **Fecha:** 2026-12-17
 
 Cómo se trabaja en el código.
@@ -27,3 +27,5 @@ Cómo se trabaja en el código.
 ## Revisión de código
 
 - David revisa y aprueba cada cambio antes de hacerse; CI valida lint y tests en cada push y PR.
+
+**Más detalle:** https://github.com/dllorente/premai2#readme

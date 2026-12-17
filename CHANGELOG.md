@@ -10,7 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added (Documentación — estructura ProjectOS)
 - `docs/` — estructura de documentación según la metodología ProjectOS: una carpeta por etapa (`F0-descubrimiento` … `F7-operacion`) con los 38 documentos (29 obligatorios), cada uno con su plantilla, cabecera de etapa/tipo/estado y un `README.md` por etapa
 - `docs/README.md` — índice con todos los documentos, su tipo y estado, y las puertas de decisión de cada etapa
-- Documentos rellenados a partir del código (estado «En curso»): arquitectura y stack, modelo de datos, API e integraciones (F3); plan de sprints, guía de desarrollo y CI/CD (F4). El resto queda en «Pendiente»
+- Documentos rellenados a partir del código: arquitectura y stack, modelo de datos, API e integraciones (F3); plan de sprints, guía de desarrollo y CI/CD (F4)
+- Estados y enlaces sincronizados con el tablero ProjectOS: los documentos que ya existen en otro sitio (dossier, artefactos) enlazan a él; ProjectOS enlaza a `docs/` los que no tenían enlace
 - `README.md` — nueva sección *Documentation* y `docs/` en la estructura del proyecto
 
 ### Changed (Dev UX — probar en el móvil sin configurar nada)

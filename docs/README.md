@@ -6,32 +6,32 @@ PremAI2 sigue la metodología [ProjectOS](https://claude.ai/artifact/7s9hK8eLpsh
 
 | Etapa | Documento | Tipo | Estado |
 | --- | --- | --- | --- |
-| F0 | [Brief del proyecto (one-pager)](F0-descubrimiento/brief.md) | Obligatorio | Pendiente |
-| F0 | [Estudio de mercado y competencia](F0-descubrimiento/mercado-competencia.md) | Obligatorio | Pendiente |
-| F0 | [Modelo de negocio (Lean Canvas)](F0-descubrimiento/lean-canvas.md) | Obligatorio | Pendiente |
-| F0 | [Análisis de viabilidad y riesgos](F0-descubrimiento/viabilidad-riesgos.md) | Opcional | Pendiente |
-| F1 | [Visión de producto y objetivos (OKR/KPI)](F1-producto/vision-okr.md) | Obligatorio | Pendiente |
-| F1 | [Documento funcional (PRD)](F1-producto/prd.md) | Obligatorio | Pendiente |
-| F1 | [Personas y customer journey](F1-producto/personas-journey.md) | Obligatorio | Pendiente |
-| F1 | [Alcance del MVP y roadmap](F1-producto/mvp-roadmap.md) | Obligatorio | Pendiente |
-| F1 | [Backlog inicial (épicas e historias)](F1-producto/backlog.md) | Obligatorio | Pendiente |
-| F2 | [Arquitectura de información y flujos](F2-ux-ui/ia-flujos.md) | Obligatorio | Pendiente |
+| F0 | [Brief del proyecto (one-pager)](F0-descubrimiento/brief.md) | Obligatorio | En curso |
+| F0 | [Estudio de mercado y competencia](F0-descubrimiento/mercado-competencia.md) | Obligatorio | Hecho |
+| F0 | [Modelo de negocio (Lean Canvas)](F0-descubrimiento/lean-canvas.md) | Obligatorio | En curso |
+| F0 | [Análisis de viabilidad y riesgos](F0-descubrimiento/viabilidad-riesgos.md) | Opcional | En curso |
+| F1 | [Visión de producto y objetivos (OKR/KPI)](F1-producto/vision-okr.md) | Obligatorio | En curso |
+| F1 | [Documento funcional (PRD)](F1-producto/prd.md) | Obligatorio | En curso |
+| F1 | [Personas y customer journey](F1-producto/personas-journey.md) | Obligatorio | En curso |
+| F1 | [Alcance del MVP y roadmap](F1-producto/mvp-roadmap.md) | Obligatorio | En curso |
+| F1 | [Backlog inicial (épicas e historias)](F1-producto/backlog.md) | Obligatorio | En curso |
+| F2 | [Arquitectura de información y flujos](F2-ux-ui/ia-flujos.md) | Obligatorio | En curso |
 | F2 | [Wireframes](F2-ux-ui/wireframes.md) | Obligatorio | Pendiente |
-| F2 | [Prototipo navegable / maquetas UI](F2-ux-ui/prototipo.md) | Obligatorio | Pendiente |
-| F2 | [Sistema de diseño y guía de marca](F2-ux-ui/design-system.md) | Opcional | Pendiente |
+| F2 | [Prototipo navegable / maquetas UI](F2-ux-ui/prototipo.md) | Obligatorio | En curso |
+| F2 | [Sistema de diseño y guía de marca](F2-ux-ui/design-system.md) | Opcional | Hecho |
 | F2 | [Test de usabilidad](F2-ux-ui/usabilidad.md) | Opcional | Pendiente |
-| F3 | [Documento de arquitectura y stack](F3-arquitectura/arquitectura-stack.md) | Obligatorio | En curso |
+| F3 | [Documento de arquitectura y stack](F3-arquitectura/arquitectura-stack.md) | Obligatorio | Hecho |
 | F3 | [Modelo de datos](F3-arquitectura/modelo-datos.md) | Obligatorio | En curso |
 | F3 | [Especificación de API e integraciones](F3-arquitectura/api.md) | Obligatorio | En curso |
-| F3 | [Registro de decisiones (ADR)](F3-arquitectura/adr/README.md) | Opcional | Pendiente |
-| F3 | [Seguridad, privacidad y RGPD](F3-arquitectura/seguridad-rgpd.md) | Obligatorio | Pendiente |
-| F3 | [Estimación y plan de proyecto](F3-arquitectura/plan-proyecto.md) | Obligatorio | Pendiente |
+| F3 | [Registro de decisiones (ADR)](F3-arquitectura/adr/README.md) | Opcional | En curso |
+| F3 | [Seguridad, privacidad y RGPD](F3-arquitectura/seguridad-rgpd.md) | Obligatorio | En curso |
+| F3 | [Estimación y plan de proyecto](F3-arquitectura/plan-proyecto.md) | Obligatorio | En curso |
 | F4 | [Plan de sprints y releases](F4-construccion/sprints.md) | Obligatorio | En curso |
-| F4 | [Guía de desarrollo (README, convenciones, DoD)](F4-construccion/guia-desarrollo.md) | Obligatorio | En curso |
+| F4 | [Guía de desarrollo (README, convenciones, DoD)](F4-construccion/guia-desarrollo.md) | Obligatorio | Hecho |
 | F4 | [Pipeline CI/CD y entornos](F4-construccion/ci-cd.md) | Obligatorio | En curso |
-| F4 | [Informes de sprint y demos](F4-construccion/informes-sprint/README.md) | Opcional | Pendiente |
+| F4 | [Informes de sprint y demos](F4-construccion/informes-sprint/README.md) | Opcional | En curso |
 | F5 | [Plan de pruebas](F5-calidad/plan-pruebas.md) | Obligatorio | Pendiente |
-| F5 | [Casos de prueba](F5-calidad/casos-prueba.md) | Obligatorio | Pendiente |
+| F5 | [Casos de prueba](F5-calidad/casos-prueba.md) | Obligatorio | En curso |
 | F5 | [Informe de pruebas y UAT](F5-calidad/informe-uat.md) | Obligatorio | Pendiente |
 | F5 | [Pruebas de rendimiento y seguridad](F5-calidad/rendimiento-seguridad.md) | Opcional | Pendiente |
 | F6 | [Plan de despliegue y rollback](F6-lanzamiento/despliegue-rollback.md) | Obligatorio | Pendiente |

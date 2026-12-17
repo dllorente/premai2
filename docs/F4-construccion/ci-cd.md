@@ -26,3 +26,5 @@ Fichero: `.github/workflows/ci-cd.yml`, en cada push y PR a `main`.
 ## Estrategia de versiones
 
 - Imagen etiquetada por commit (`sha-…`) y `latest`. Versionado semántico previsto en `CHANGELOG.md` cuando haya la primera release.
+
+**Más detalle:** https://github.com/dllorente/premai2/actions

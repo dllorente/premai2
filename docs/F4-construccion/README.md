@@ -5,6 +5,6 @@ Duración: 6–10 semanas. Objetivo: Programar el producto en iteraciones cortas
 | Documento | Tipo | Estado |
 | --- | --- | --- |
 | [Plan de sprints y releases](sprints.md) | Obligatorio | En curso |
-| [Guía de desarrollo (README, convenciones, DoD)](guia-desarrollo.md) | Obligatorio | En curso |
+| [Guía de desarrollo (README, convenciones, DoD)](guia-desarrollo.md) | Obligatorio | Hecho |
 | [Pipeline CI/CD y entornos](ci-cd.md) | Obligatorio | En curso |
-| [Informes de sprint y demos](informes-sprint/README.md) | Opcional | Pendiente |
+| [Informes de sprint y demos](informes-sprint/README.md) | Opcional | En curso |

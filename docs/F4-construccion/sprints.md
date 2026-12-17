@@ -33,3 +33,5 @@ Reparte el backlog en sprints de 1–2 semanas.
 - Aún no hay releases versionadas; todo está en `[Unreleased]`.
 
 Numeración igual que el roadmap del `README.md` (allí la participación automática también figura como Sprint 5).
+
+**Más detalle:** https://claude.ai/artifact/KhqxAdCrnmiKKJdeR5Mw2E

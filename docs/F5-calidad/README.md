@@ -5,6 +5,6 @@ Duración: 2 semanas (solapada). Objetivo: Comprobar que funciona y que cumple l
 | Documento | Tipo | Estado |
 | --- | --- | --- |
 | [Plan de pruebas](plan-pruebas.md) | Obligatorio | Pendiente |
-| [Casos de prueba](casos-prueba.md) | Obligatorio | Pendiente |
+| [Casos de prueba](casos-prueba.md) | Obligatorio | En curso |
 | [Informe de pruebas y UAT](informe-uat.md) | Obligatorio | Pendiente |
 | [Pruebas de rendimiento y seguridad](rendimiento-seguridad.md) | Opcional | Pendiente |

@@ -4,7 +4,7 @@ Duración: 1–2 semanas. Objetivo: Decidir si merece la pena construirlo (go / 
 
 | Documento | Tipo | Estado |
 | --- | --- | --- |
-| [Brief del proyecto (one-pager)](brief.md) | Obligatorio | Pendiente |
-| [Estudio de mercado y competencia](mercado-competencia.md) | Obligatorio | Pendiente |
-| [Modelo de negocio (Lean Canvas)](lean-canvas.md) | Obligatorio | Pendiente |
-| [Análisis de viabilidad y riesgos](viabilidad-riesgos.md) | Opcional | Pendiente |
+| [Brief del proyecto (one-pager)](brief.md) | Obligatorio | En curso |
+| [Estudio de mercado y competencia](mercado-competencia.md) | Obligatorio | Hecho |
+| [Modelo de negocio (Lean Canvas)](lean-canvas.md) | Obligatorio | En curso |
+| [Análisis de viabilidad y riesgos](viabilidad-riesgos.md) | Opcional | En curso |

@@ -1,6 +1,6 @@
 # Documento de arquitectura y stack
 
-> **Etapa:** F3 · Arquitectura técnica · **Tipo:** Obligatorio · **Estado:** En curso  
+> **Etapa:** F3 · Arquitectura técnica · **Tipo:** Obligatorio · **Estado:** Hecho  
 > **Responsable:** David · **Fecha:** 2026-12-17
 
 Explica componentes, tecnologías y cómo se conectan.
@@ -47,3 +47,5 @@ Motivo: Python para la parte de IA y scraping, API asíncrona para no bloquear c
 ## Escalabilidad y costes estimados
 
 - Pendiente de estimar. Los costes variables principales son las llamadas a modelos de IA (OCR y análisis de promos) y a Tavily.
+
+**Más detalle:** https://claude.ai/artifact/KhqxAdCrnmiKKJdeR5Mw2E

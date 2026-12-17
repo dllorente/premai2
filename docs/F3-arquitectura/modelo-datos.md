@@ -36,3 +36,5 @@ Todas las tablas tienen `created_at` y, cuando aplica, `updated_at`. Fuente de v
 ## Retención y copias de seguridad
 
 - Pendiente de definir.
+
+**Más detalle:** https://claude.ai/artifact/KhqxAdCrnmiKKJdeR5Mw2E

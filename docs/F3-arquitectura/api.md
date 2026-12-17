@@ -34,3 +34,5 @@ La especificación completa está en `http://localhost:8000/docs` con el backend
 ## Gestión de errores
 
 - Errores HTTP estándar de FastAPI con `detail`. Los fallos de OCR se guardan en `tickets.ocr_error` y el ticket queda con su `status`.
+
+**Más detalle:** https://claude.ai/artifact/KhqxAdCrnmiKKJdeR5Mw2E

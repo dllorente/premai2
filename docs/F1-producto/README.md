@@ -4,8 +4,8 @@ Duración: 2 semanas. Objetivo: Acordar qué se construye y qué entra en el MVP
 
 | Documento | Tipo | Estado |
 | --- | --- | --- |
-| [Visión de producto y objetivos (OKR/KPI)](vision-okr.md) | Obligatorio | Pendiente |
-| [Documento funcional (PRD)](prd.md) | Obligatorio | Pendiente |
-| [Personas y customer journey](personas-journey.md) | Obligatorio | Pendiente |
-| [Alcance del MVP y roadmap](mvp-roadmap.md) | Obligatorio | Pendiente |
-| [Backlog inicial (épicas e historias)](backlog.md) | Obligatorio | Pendiente |
+| [Visión de producto y objetivos (OKR/KPI)](vision-okr.md) | Obligatorio | En curso |
+| [Documento funcional (PRD)](prd.md) | Obligatorio | En curso |
+| [Personas y customer journey](personas-journey.md) | Obligatorio | En curso |
+| [Alcance del MVP y roadmap](mvp-roadmap.md) | Obligatorio | En curso |
+| [Backlog inicial (épicas e historias)](backlog.md) | Obligatorio | En curso |
