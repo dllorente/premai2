@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — Sprint 5 — Perfil, notificaciones y bots
 
+### Added (Documentación — auditoría y documentos de arranque F0/F1)
+- `docs/F0-descubrimiento/` — brief, estudio de mercado y competencia, Lean Canvas y viabilidad y riesgos con contenido completo (16 riesgos con P × I y propuesta de go/no-go para firmar)
+- `docs/F1-producto/` — visión y OKR (objetivos a 3, 6 y 12 meses y "lo que no es el producto"), PRD (13 módulos, flujos F1–F5, ciclo de la participación, 15 reglas de negocio, 18 RNF), personas y journey por etapas, alcance del MVP y roadmap (fases 0–4, puertas G1–G3 cruzadas con los sprints) y backlog (24 historias en 7 épicas con talla, fase y estado)
+- `docs/README.md` — sección de la auditoría del 17/12/2026 con las decisiones pendientes para cerrar F0 y F1
+
+### Changed (Documentación — correcciones de la auditoría)
+- `README.md` — stack con Next.js 16 (coincide con `frontend/package.json`); Google OAuth en Sprint 5 (5.10); la participación automática con Playwright queda bloqueada por ADR-P01 en el roadmap
+- `docs/F4-construccion/sprints.md` — se elimina el "Sprint 5 (bis)" duplicado; enlace a la propuesta de renumeración por fases
+- `docs/F3-arquitectura/arquitectura-stack.md` — añade LangGraph y Celery Beat
+
 ### Added (Documentación — estructura ProjectOS)
 - `docs/` — estructura de documentación según la metodología ProjectOS: una carpeta por etapa (`F0-descubrimiento` … `F7-operacion`) con los 38 documentos (29 obligatorios), cada uno con su plantilla, cabecera de etapa/tipo/estado y un `README.md` por etapa
 - `docs/README.md` — índice con todos los documentos, su tipo y estado, y las puertas de decisión de cada etapa

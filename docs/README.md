@@ -45,6 +45,12 @@ PremAI2 sigue la metodología [ProjectOS](https://claude.ai/artifact/7s9hK8eLpsh
 | F7 | [Retrospectiva y lecciones aprendidas](F7-operacion/retrospectiva.md) | Obligatorio | Pendiente |
 | F7 | [Roadmap de evolución (v2)](F7-operacion/roadmap-v2.md) | Opcional | Pendiente |
 
+## Auditoría del 17/12/2026
+
+Los 9 documentos de F0 y F1 tienen ya su contenido completo en este repositorio, consolidado desde la [Documentación funcional](https://claude.ai/artifact/1MjgCjANFFkECQMPqDF7Up), las [Fichas ProjectOS](https://claude.ai/artifact/HKd97baSme5VPNidBfQww8) y el [Informe de mercado](https://claude.ai/artifact/KAKnRXYSnQ2gPU1NgcfU4m). Siguen En curso hasta que David los valide. Informe completo: [Auditoría de documentación](https://claude.ai/artifact/LXNtLZYSjB7Ac9E1X9Km6y).
+
+Para cerrar F0 y F1 faltan cinco decisiones de David: ADR-P01 (participación asistida o automática), reparto gratis/Pro (RN-12), retención de imágenes (RN-10), fecha de lanzamiento público y momento de la revisión legal; y la firma del go/no-go en [viabilidad-riesgos.md](F0-descubrimiento/viabilidad-riesgos.md).
+
 ## Etapas y puertas de decisión
 
 - **[F0 · Descubrimiento](F0-descubrimiento/README.md)** — Problema validado, mercado entendido y decisión go/no-go firmada.

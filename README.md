@@ -13,7 +13,7 @@ AI-powered system for detecting, analyzing, and auto-participating in brand prom
 | Migrations | Alembic |
 | Auth | JWT (python-jose + passlib argon2) |
 | Task queue | Celery |
-| Frontend web | Next.js 15 (PWA, App Router) |
+| Frontend web | Next.js 16 (PWA, App Router) |
 | Mobile (planned) | React Native + Expo (iOS & Android) |
 | Infra | Docker Compose |
 | CI/CD | GitHub Actions → GHCR |
@@ -155,13 +155,15 @@ tail -f ../logs/premai2.log
 | ✅ 3 (3.1–3.7) | Promo Scraper + OCR Match + Ticket Detail + PII Sanitization + Discovery Agent |
 | ✅ 4 | PromoType enum + legal_summary + GET /promos endpoint + Promos page with filters + `npm run dev` |
 | 🚧 5 | User preferences (5.1 ✅) → profile + participations → daily email digest → Telegram bot → Google OAuth |
-| 5 | Auto-participation with Playwright |
+| ⏸ — | Auto-participation with Playwright — **blocked by ADR-P01** (assisted participation recommended; see `docs/F1-producto/mvp-roadmap.md`) |
 | 6 | Reports & notifications |
 | 7 | Observability & security |
 | 8 | Production deploy |
 | 9+ | Mobile app (iOS & Android with React Native + Expo) |
 
-**Planned auth additions:** Google OAuth (Sprint 2+)
+**Planned auth additions:** Google OAuth (Sprint 5, task 5.10)
+
+The product roadmap (phases, gates G1–G3 and proposed sprint numbering) lives in [`docs/F1-producto/mvp-roadmap.md`](docs/F1-producto/mvp-roadmap.md).
 
 ## License
 

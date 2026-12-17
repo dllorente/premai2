@@ -18,7 +18,7 @@ Reparte el backlog en sprints de 1–2 semanas.
 | 3 (3.1–3.7) | Scraper de promos, match ticket ↔ promo, detalle de ticket, limpieza de datos personales, agente de descubrimiento | Hecho |
 | 4 | Tipo de promo, resumen legal, endpoint y página de promos, `npm run dev` | Hecho |
 | 5 | Preferencias (5.1 hecho), perfil y participaciones, resumen diario por email, bot de Telegram, Google OAuth | En curso |
-| 5 (bis) | Participación automática con Playwright | Pendiente |
+| — | Participación automática con Playwright | Bloqueado por ADR-P01 (se recomienda participación asistida, Fase 2) |
 | 6 | Informes y notificaciones | Pendiente |
 | 7 | Observabilidad y seguridad | Pendiente |
 | 8 | Despliegue a producción | Pendiente |
@@ -32,6 +32,6 @@ Reparte el backlog en sprints de 1–2 semanas.
 
 - Aún no hay releases versionadas; todo está en `[Unreleased]`.
 
-Numeración igual que el roadmap del `README.md` (allí la participación automática también figura como Sprint 5).
+Numeración igual que el roadmap del `README.md`. La propuesta de renumeración por fases (Sprint 5 = MVP personal, 6–8 = diferencial, 9–11 = lanzamiento) está en [`mvp-roadmap.md`](../F1-producto/mvp-roadmap.md), pendiente de validar.
 
 **Más detalle:** https://claude.ai/artifact/KhqxAdCrnmiKKJdeR5Mw2E

@@ -29,9 +29,10 @@ Explica componentes, tecnologías y cómo se conectan.
 | --- | --- |
 | API | FastAPI + SQLAlchemy 2.0 async, Pydantic |
 | Base de datos | PostgreSQL 16 + Alembic (migraciones) |
-| Cola y caché | Celery + Redis 7 |
+| Cola y caché | Celery + Celery Beat (scraping de fuentes cada hora, zona Europe/Madrid) + Redis 7 |
 | Vectores | ChromaDB |
 | Autenticación | JWT (python-jose) + argon2 (passlib) |
+| Agentes | LangGraph (scraper de promos) con `langchain-anthropic` |
 | IA | Claude (OCR y análisis de promos), Gemini y OpenAI como alternativas de OCR, Tavily para descubrir promos |
 | Frontend | Next.js (App Router, PWA), React Query |
 | Infra | Docker Compose en local; imagen de la API en GHCR |
