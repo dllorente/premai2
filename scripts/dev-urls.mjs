@@ -2,7 +2,7 @@
 // WiFi, and through ngrok (when `npm run dev:all` started it).
 import os from "node:os";
 
-const PORT = 3000;
+const PORT = 3010;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const lanIps = Object.values(os.networkInterfaces())

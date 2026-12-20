@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — Sprint 5 — Perfil, notificaciones y bots
 
+### Changed (Dev — puerto propio)
+- El frontend de desarrollo pasa del puerto 3000 al **3010** (`frontend/package.json`, `scripts/dev-urls.mjs`, `.claude/launch.json`, ngrok en `dev:all` y CORS de `backend/app/main.py`) para no compartir origen con otros proyectos locales: el navegador guardaba la caché y el service worker de otra app en `localhost:3000`
+
 ### Fixed (Worker Celery y configuración)
 - `backend/app/tasks/_runner.py` — nuevo `run_task()`: cada tarea corre en su propio bucle (`asyncio.run`) y libera el pool del motor SQLAlchemy al terminar. Antes, a partir del segundo ticket el worker fallaba con «attached to a different loop» hasta reiniciarlo
 - `process_ticket`, `scrape_source` y `discover_new_promos` usan `run_task()`; test en `tests/test_task_runner.py`

@@ -16,8 +16,8 @@ app = FastAPI(title="PremAI2 API", version="0.1.0")
 app.add_middleware(
     CORSMiddleware,
     # Browsers reach the API through the Next.js /api proxy (same origin), so
-    # only direct calls from localhost:3000 need CORS.
-    allow_origins=["http://localhost:3000"],
+    # only direct calls from localhost:3010 need CORS.
+    allow_origins=["http://localhost:3010"],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
