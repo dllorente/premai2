@@ -16,10 +16,10 @@ PremAI2 sigue la metodología [ProjectOS](https://claude.ai/artifact/7s9hK8eLpsh
 | F1 | [Alcance del MVP y roadmap](F1-producto/mvp-roadmap.md) | Obligatorio | En curso |
 | F1 | [Backlog inicial (épicas e historias)](F1-producto/backlog.md) | Obligatorio | En curso |
 | F2 | [Arquitectura de información y flujos](F2-ux-ui/ia-flujos.md) | Obligatorio | En curso |
-| F2 | [Wireframes](F2-ux-ui/wireframes.md) | Obligatorio | Pendiente |
+| F2 | [Wireframes](F2-ux-ui/wireframes.md) | Obligatorio | Hecho |
 | F2 | [Prototipo navegable / maquetas UI](F2-ux-ui/prototipo.md) | Obligatorio | En curso |
 | F2 | [Sistema de diseño y guía de marca](F2-ux-ui/design-system.md) | Opcional | Hecho |
-| F2 | [Test de usabilidad](F2-ux-ui/usabilidad.md) | Opcional | Pendiente |
+| F2 | [Test de usabilidad](F2-ux-ui/usabilidad.md) | Opcional | En curso |
 | F3 | [Documento de arquitectura y stack](F3-arquitectura/arquitectura-stack.md) | Obligatorio | Hecho |
 | F3 | [Modelo de datos](F3-arquitectura/modelo-datos.md) | Obligatorio | En curso |
 | F3 | [Especificación de API e integraciones](F3-arquitectura/api.md) | Obligatorio | En curso |

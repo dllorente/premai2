@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — Sprint 5 — Perfil, notificaciones y bots
 
+### Added (Documentación — F2 wireframes y plan de test)
+- `docs/F2-ux-ui/wireframes.md` — wireframes de baja fidelidad de los dos flujos clave (participación asistida A1–A4 y seguimiento de cobros B1–B3), con rutas propuestas, reglas de negocio de cada pantalla y notas de comportamiento; lienzo navegable en https://claude.ai/artifact/3zGTXiARv1dubV656GxuxF (aprobado por David el 20/12/2026)
+- `docs/F2-ux-ui/ia-flujos.md` — mapa de la app con la nueva pestaña **Cobros** (Ajustes pasa a Perfil) y los flujos de participar y cobrar
+- `docs/F2-ux-ui/usabilidad.md` — plan del test con 5 usuarios: objetivos, 6 tareas, perfiles, guion de 30 min, SUS, criterio de cierre de F2 y calendario
+- `docs/README.md`, `docs/F2-ux-ui/README.md` — Wireframes pasa a Hecho y Test de usabilidad a En curso
+
 ### Changed (Dev — puerto propio)
 - El frontend de desarrollo pasa del puerto 3000 al **3010** (`frontend/package.json`, `scripts/dev-urls.mjs`, `.claude/launch.json`, ngrok en `dev:all` y CORS de `backend/app/main.py`) para no compartir origen con otros proyectos locales: el navegador guardaba la caché y el service worker de otra app en `localhost:3000`
 

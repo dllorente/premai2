@@ -124,7 +124,7 @@ Project documentation follows the [ProjectOS methodology](https://claude.ai/arti
 |--------|-------|
 | `docs/F0-descubrimiento/` | Discovery: brief, market, Lean Canvas, feasibility |
 | `docs/F1-producto/` | Product definition: vision, PRD, personas, MVP scope, backlog |
-| `docs/F2-ux-ui/` | UX/UI design: flows, wireframes, prototype, design system |
+| `docs/F2-ux-ui/` | UX/UI design: flows, wireframes ([clickable canvas](https://claude.ai/artifact/3zGTXiARv1dubV656GxuxF)), prototype, design system, 5-user usability test plan |
 | `docs/F3-arquitectura/` | Technical architecture: stack, data model, API, ADRs, security/GDPR, plan |
 | `docs/F4-construccion/` | Build: sprints, dev guide, CI/CD, sprint reports |
 | `docs/F5-calidad/` | QA: test plan, test cases, UAT |

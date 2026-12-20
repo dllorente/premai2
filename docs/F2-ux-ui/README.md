@@ -5,7 +5,7 @@ Duración: 2–3 semanas. Objetivo: Diseñar cómo se usa y cómo se ve antes de
 | Documento | Tipo | Estado |
 | --- | --- | --- |
 | [Arquitectura de información y flujos](ia-flujos.md) | Obligatorio | En curso |
-| [Wireframes](wireframes.md) | Obligatorio | Pendiente |
+| [Wireframes](wireframes.md) | Obligatorio | Hecho |
 | [Prototipo navegable / maquetas UI](prototipo.md) | Obligatorio | En curso |
 | [Sistema de diseño y guía de marca](design-system.md) | Opcional | Hecho |
-| [Test de usabilidad](usabilidad.md) | Opcional | Pendiente |
+| [Test de usabilidad](usabilidad.md) | Opcional | En curso |
