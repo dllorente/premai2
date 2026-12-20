@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import Celebration from "./Celebration";
 import { getTickets, getTicket, uploadTicket, submitFeedback, type Ticket } from "@/lib/tickets";
 
 const STATUS_LABEL: Record<string, { label: string; bg: string; color: string }> = {
@@ -67,6 +68,16 @@ function TicketDetail({ ticketId, onClose }: { ticketId: number; onClose: () => 
       q.state.data?.status === "pending" || q.state.data?.status === "processing" ? 3000 : false,
   });
 
+  // Celebración solo al ver la transición leyendo → válido con promo (no al abrir tickets antiguos)
+  const prevStatus = useRef<string | null>(null);
+  const [celebrate, setCelebrate] = useState(false);
+  useEffect(() => {
+    if (!ticket) return;
+    const wasProcessing = prevStatus.current === "pending" || prevStatus.current === "processing";
+    if (wasProcessing && ticket.status === "valid" && ticket.matched_promo_title) setCelebrate(true);
+    prevStatus.current = ticket.status;
+  }, [ticket]);
+
   const feedbackMutation = useMutation({
     mutationFn: (vote: "up" | "down") => submitFeedback(ticketId, vote),
     onSuccess: (_, vote) => {
@@ -82,6 +93,14 @@ function TicketDetail({ ticketId, onClose }: { ticketId: number; onClose: () => 
     : "—";
 
   return (
+    <>
+    {celebrate && ticket?.matched_promo_title && (
+      <Celebration
+        message="¡Tu ticket encaja con una promo!"
+        detail={ticket.matched_promo_title}
+        onClose={() => setCelebrate(false)}
+      />
+    )}
     <div
       style={{ position: "fixed", inset: 0, zIndex: 500, background: "rgba(0,0,0,0.45)", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}
       onClick={onClose}
@@ -199,6 +218,7 @@ function TicketDetail({ ticketId, onClose }: { ticketId: number; onClose: () => 
         )}
       </div>
     </div>
+    </>
   );
 }
 

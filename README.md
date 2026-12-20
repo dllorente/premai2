@@ -154,7 +154,7 @@ tail -f ../logs/premai2.log
 | ✅ 2 | OCR Agent — ticket ingestion, mobile-first UI, integration tests |
 | ✅ 3 (3.1–3.7) | Promo Scraper + OCR Match + Ticket Detail + PII Sanitization + Discovery Agent |
 | ✅ 4 | PromoType enum + legal_summary + GET /promos endpoint + Promos page with filters + `npm run dev` |
-| 🚧 5 | User preferences (5.1 ✅) → profile + participations → daily email digest → Telegram bot → Google OAuth |
+| 🚧 5 | User preferences (5.1 ✅) · confetti celebration when a ticket matches a promo ✅ → profile + participations → daily email digest → Telegram bot → Google OAuth |
 | ⏸ — | Auto-participation with Playwright — **blocked by ADR-P01** (assisted participation recommended; see `docs/F1-producto/mvp-roadmap.md`) |
 | 6 | Reports & notifications |
 | 7 | Observability & security |

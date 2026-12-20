@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — Sprint 5 — Perfil, notificaciones y bots
 
+### Added (UX — celebración con confeti)
+- `frontend/src/components/Celebration.tsx` — modal reutilizable «¡Felicidades!» con confeti en CSS puro (sin dependencias; se desactiva con *reducir movimiento*)
+- `frontend/src/components/TicketScreen.tsx` — en el detalle del ticket, cuando la lectura termina (leyendo → válido) y hay una promo detectada, se muestra la celebración con el nombre de la promo; no salta al abrir tickets antiguos
+- `docs/F1-producto/backlog.md` — HU-17 reutilizará la celebración cuando una participación pase a validada/pagada/«ganada»
+
 ### Added (Documentación — auditoría y documentos de arranque F0/F1)
 - `docs/F0-descubrimiento/` — brief, estudio de mercado y competencia, Lean Canvas y viabilidad y riesgos con contenido completo (16 riesgos con P × I y propuesta de go/no-go para firmar)
 - `docs/F1-producto/` — visión y OKR (objetivos a 3, 6 y 12 meses y "lo que no es el producto"), PRD (13 módulos, flujos F1–F5, ciclo de la participación, 15 reglas de negocio, 18 RNF), personas y journey por etapas, alcance del MVP y roadmap (fases 0–4, puertas G1–G3 cruzadas con los sprints) y backlog (24 historias en 7 épicas con talla, fase y estado)
