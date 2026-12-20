@@ -1,4 +1,3 @@
-import asyncio
 import json
 import logging
 from datetime import datetime
@@ -14,6 +13,7 @@ from app.db.session import AsyncSessionLocal
 from app.models.ticket import Ticket
 from app.services.ocr import get_ocr_client
 from app.services.ocr.sanitizer import sanitize_ticket_text
+from app.tasks._runner import run_task
 
 celery_app = Celery("premai2", broker=settings.REDIS_URL, backend=settings.REDIS_URL)
 logger = logging.getLogger(__name__)
@@ -28,7 +28,7 @@ celery_app.conf.timezone = "Europe/Madrid"
 
 @celery_app.task(bind=True, max_retries=3, default_retry_delay=30)
 def process_ticket(self, ticket_id: int) -> dict:  # type: ignore[override]
-    return asyncio.run(_process(self, ticket_id))
+    return run_task(_process(self, ticket_id))
 
 
 async def _fetch_active_promos(session) -> list[dict]:

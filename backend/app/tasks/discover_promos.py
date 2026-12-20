@@ -1,8 +1,8 @@
 from __future__ import annotations
 
-import asyncio
 import logging
 
+from app.tasks._runner import run_task
 from app.tasks.process_ticket import celery_app
 
 logger = logging.getLogger(__name__)
@@ -12,7 +12,7 @@ logger = logging.getLogger(__name__)
 def discover_new_promos() -> dict:
     """Search the web for new promo pages and enqueue scraping for each."""
     logger.info("discover_new_promos start")
-    return asyncio.get_event_loop().run_until_complete(_discover())
+    return run_task(_discover())
 
 
 async def _discover() -> dict:

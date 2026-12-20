@@ -2,6 +2,7 @@ import asyncio
 import logging
 from datetime import UTC, datetime
 
+from app.tasks._runner import run_task
 from app.tasks.process_ticket import celery_app
 
 logger = logging.getLogger(__name__)
@@ -11,7 +12,7 @@ logger = logging.getLogger(__name__)
 def scrape_source(self, source_id: int) -> dict:
     """Scrape one promo source and upsert found promotions."""
     logger.info("scrape_source start source_id=%s attempt=%s", source_id, self.request.retries)
-    return asyncio.get_event_loop().run_until_complete(_scrape(self, source_id))
+    return run_task(_scrape(self, source_id))
 
 
 async def _scrape(task, source_id: int) -> dict:

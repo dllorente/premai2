@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — Sprint 5 — Perfil, notificaciones y bots
 
+### Fixed (Worker Celery y configuración)
+- `backend/app/tasks/_runner.py` — nuevo `run_task()`: cada tarea corre en su propio bucle (`asyncio.run`) y libera el pool del motor SQLAlchemy al terminar. Antes, a partir del segundo ticket el worker fallaba con «attached to a different loop» hasta reiniciarlo
+- `process_ticket`, `scrape_source` y `discover_new_promos` usan `run_task()`; test en `tests/test_task_runner.py`
+- `.env.example` — `OCR_ENSEMBLE_PROVIDERS` en formato JSON (`["claude","gemini"]`); con `claude,gemini` el backend no arrancaba
+
 ### Added (UX — celebración con confeti)
 - `frontend/src/components/Celebration.tsx` — modal reutilizable «¡Felicidades!» con confeti en CSS puro (sin dependencias; se desactiva con *reducir movimiento*)
 - `frontend/src/components/TicketScreen.tsx` — en el detalle del ticket, cuando la lectura termina (leyendo → válido) y hay una promo detectada, se muestra la celebración con el nombre de la promo; no salta al abrir tickets antiguos
