@@ -1,102 +1,55 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery, useMutation } from "@tanstack/react-query";
-import { fetchPromos, submitPromoUrl, type PromoType, type Promo } from "@/lib/promos";
+import { fetchPromos, submitPromoUrl, type PromoType } from "@/lib/promos";
+import { endsSoon, matchesQuery } from "@/lib/promoDisplay";
+import PromoCard from "@/components/PromoCard";
+import Chip from "@/components/ui/Chip";
 
-const FILTERS: { label: string; value: PromoType | undefined }[] = [
+type FilterValue = PromoType | "ending";
+
+const FILTERS: { label: string; value: FilterValue | undefined }[] = [
   { label: "Todas", value: undefined },
-  { label: "Sorteos", value: "social" },
+  { label: "Terminan pronto", value: "ending" },
+  { label: "Descuento", value: "purchase" },
   { label: "Gratis", value: "free" },
-  { label: "Cashback", value: "purchase" },
+  { label: "Sorteos", value: "social" },
 ];
 
-const TYPE_CONFIG: Record<PromoType, { label: string; color: string; bg: string }> = {
-  social:   { label: "Sorteo",   color: "#7C3AED", bg: "rgba(124,58,237,0.1)" },
-  free:     { label: "Gratis",   color: "#059669", bg: "rgba(5,150,105,0.1)" },
-  purchase: { label: "Cashback", color: "#D97706", bg: "rgba(217,119,6,0.1)" },
-};
-
-function PromoCard({ promo }: { promo: Promo }) {
-  const typeConf = promo.promo_type ? TYPE_CONFIG[promo.promo_type] : null;
-  return (
-    <div style={{
-      background: "var(--bg-card)",
-      border: "1px solid var(--border)",
-      borderRadius: 14,
-      padding: "16px",
-      marginBottom: 10,
-    }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 8, gap: 8 }}>
-        <div style={{ flex: 1, minWidth: 0 }}>
-          {promo.brand && (
-            <p style={{ fontSize: 10, fontWeight: 700, color: "var(--primary)", margin: "0 0 3px", letterSpacing: ".05em", textTransform: "uppercase" }}>
-              {promo.brand}
-            </p>
-          )}
-          <p style={{ fontSize: 14, fontWeight: 700, color: "var(--text-1)", margin: 0, lineHeight: 1.3 }}>
-            {promo.title}
-          </p>
-        </div>
-        {typeConf && (
-          <span style={{
-            flexShrink: 0,
-            background: typeConf.bg,
-            color: typeConf.color,
-            borderRadius: 20,
-            padding: "3px 10px",
-            fontSize: 11,
-            fontWeight: 700,
-          }}>
-            {typeConf.label}
-          </span>
-        )}
-      </div>
-
-      {promo.prize_description && (
-        <p style={{ fontSize: 12, color: "var(--text-3)", margin: "0 0 10px", lineHeight: 1.5 }}>
-          {promo.prize_description}
-        </p>
-      )}
-
-      {promo.end_date && (
-        <p style={{ fontSize: 11, color: "var(--text-3)", margin: "0 0 10px" }}>
-          Hasta {new Date(promo.end_date).toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" })}
-        </p>
-      )}
-
-      <a
-        href={promo.participation_url}
-        target="_blank"
-        rel="noopener noreferrer"
-        style={{
-          display: "inline-block",
-          background: "var(--primary)",
-          color: "white",
-          borderRadius: 8,
-          padding: "7px 16px",
-          fontSize: 12,
-          fontWeight: 700,
-          textDecoration: "none",
-        }}
-      >
-        Participar →
-      </a>
-    </div>
-  );
-}
-
 export default function PromosPage() {
-  const [activeFilter, setActiveFilter] = useState<PromoType | undefined>(undefined);
+  const [activeFilter, setActiveFilter] = useState<FilterValue | undefined>(undefined);
+  const [query, setQuery] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [url, setUrl] = useState("");
   const [brand, setBrand] = useState("");
   const [result, setResult] = useState<{ ok: boolean; msg: string } | null>(null);
 
-  const { data: promos, isLoading } = useQuery({
-    queryKey: ["promos", activeFilter],
-    queryFn: () => fetchPromos(activeFilter),
+  // Se piden todas las activas una vez; tipo, urgencia y búsqueda se filtran en cliente
+  // (así los contadores de cada chip son correctos y no hay recarga al cambiar de chip).
+  const { data: allPromos, isLoading } = useQuery({
+    queryKey: ["promos"],
+    queryFn: () => fetchPromos(),
   });
+
+  // La fecha actual se lee tras montar (Next no permite new Date() en el prerender)
+  const [now, setNow] = useState<Date | null>(null);
+  useEffect(() => setNow(new Date()), []);
+  const searched = useMemo(
+    () => (allPromos ?? []).filter((p) => matchesQuery(p, query)),
+    [allPromos, query],
+  );
+  const matchesFilter = (p: (typeof searched)[number], f: FilterValue | undefined) =>
+    f === undefined ? true : f === "ending" ? now !== null && endsSoon(p.end_date, now) : p.promo_type === f;
+  const promos = useMemo(() => {
+    const list = searched.filter((p) => matchesFilter(p, activeFilter));
+    // Primero las que caducan antes; sin fecha, al final
+    return [...list].sort((a, b) => {
+      const ta = a.end_date ? new Date(a.end_date).getTime() : Infinity;
+      const tb = b.end_date ? new Date(b.end_date).getTime() : Infinity;
+      return ta - tb;
+    });
+  }, [searched, activeFilter, now]);
 
   const mutation = useMutation({
     mutationFn: () => submitPromoUrl(url.trim(), brand.trim() || undefined),
@@ -130,96 +83,83 @@ export default function PromosPage() {
   };
 
   return (
-    <div style={{ padding: "24px 16px", maxWidth: 480, margin: "0 auto" }}>
-      {/* Header */}
-      <div style={{ marginBottom: 16 }}>
-        <p style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 800, fontSize: 22, color: "var(--text-1)", margin: "0 0 4px" }}>
-          Promos activas
-        </p>
-        <p style={{ color: "var(--text-3)", fontSize: 13, margin: 0 }}>
-          Descuentos y cashback detectados automáticamente
-        </p>
-      </div>
+    <div className="promos-page">
+      {/* Cabecera compacta y fija (benchmark D3) */}
+      <div className="promos-sticky">
+        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: 8, marginBottom: "var(--s3)" }}>
+          <h1 style={{ fontFamily: "var(--font-display)", fontWeight: 800, fontSize: 20, color: "var(--text-1)", margin: 0, whiteSpace: "nowrap" }}>
+            Promos activas
+            {allPromos && (
+              <span style={{ fontFamily: "inherit", fontSize: 15, color: "var(--text-3)", marginLeft: 8 }}>{allPromos.length}</span>
+            )}
+          </h1>
+          <button
+            onClick={() => setModalOpen(true)}
+            style={{ background: "var(--primary-soft)", color: "var(--primary)", border: "none", borderRadius: "var(--r-pill)", height: 36, padding: "0 var(--s4)", fontWeight: 700, fontSize: 13, cursor: "pointer", flexShrink: 0 }}
+          >
+            + Sugerir
+          </button>
+        </div>
 
-      {/* Filter tabs */}
-      <div style={{ display: "flex", gap: 6, marginBottom: 16, overflowX: "auto", paddingBottom: 2 }}>
-        {FILTERS.map((f) => {
-          const active = activeFilter === f.value;
-          return (
-            <button
+        <label style={{ position: "relative", display: "block", marginBottom: "var(--s3)" }}>
+          <span aria-hidden style={{ position: "absolute", left: 14, top: "50%", transform: "translateY(-50%)", fontSize: 15, color: "var(--text-3)" }}>🔍</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Buscar marca, producto o premio"
+            aria-label="Buscar promos"
+            style={{ width: "100%", height: 44, padding: "0 var(--s4) 0 40px", borderRadius: "var(--r-md)", border: "1px solid var(--border)", background: "var(--bg-card)", color: "var(--text-1)", fontSize: 15, boxSizing: "border-box" }}
+          />
+        </label>
+
+        <div className="chips-row">
+          {FILTERS.map((f) => (
+            <Chip
               key={f.label}
+              label={f.label}
+              active={activeFilter === f.value}
+              count={allPromos ? searched.filter((p) => matchesFilter(p, f.value)).length : undefined}
               onClick={() => setActiveFilter(f.value)}
-              style={{
-                flexShrink: 0,
-                padding: "6px 14px",
-                borderRadius: 20,
-                border: "1px solid",
-                borderColor: active ? "var(--primary)" : "var(--border)",
-                background: active ? "var(--primary)" : "transparent",
-                color: active ? "white" : "var(--text-2)",
-                fontSize: 13,
-                fontWeight: 600,
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {f.label}
-            </button>
-          );
-        })}
+            />
+          ))}
+        </div>
       </div>
 
-      {/* Discovery CTA */}
-      <div style={{
-        background: "linear-gradient(135deg, #4F46E5, #7C3AED)",
-        borderRadius: 16,
-        padding: "16px 20px",
-        marginBottom: 16,
-        color: "white",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: 12,
-      }}>
-        <div>
-          <p style={{ fontSize: 13, fontWeight: 700, margin: "0 0 2px" }}>¿Conoces una promo?</p>
-          <p style={{ fontSize: 11, margin: 0, opacity: 0.8 }}>Envía la URL y la analizamos con IA</p>
+      {/* Listado */}
+      {isLoading || now === null ? (
+        <div className="promos-grid" aria-busy="true" aria-label="Cargando promos">
+          {[0, 1, 2, 3].map((i) => (
+            <div key={i} className="promo-skeleton" />
+          ))}
         </div>
-        <button
-          onClick={() => setModalOpen(true)}
-          style={{
-            flexShrink: 0,
-            background: "white",
-            color: "#4F46E5",
-            border: "none",
-            borderRadius: 8,
-            padding: "7px 14px",
-            fontWeight: 700,
-            fontSize: 12,
-            cursor: "pointer",
-          }}
-        >
-          + Sugerir
-        </button>
-      </div>
-
-      {/* Promo list */}
-      {isLoading ? (
-        <div style={{ textAlign: "center", padding: "40px 0", color: "var(--text-3)", fontSize: 13 }}>
-          Cargando promos…
+      ) : promos.length > 0 ? (
+        <div className="promos-grid">
+          {promos.map((p) => (
+            <PromoCard key={p.id} promo={p} now={now ?? undefined} />
+          ))}
         </div>
-      ) : promos && promos.length > 0 ? (
-        promos.map((p) => <PromoCard key={p.id} promo={p} />)
+      ) : allPromos && allPromos.length > 0 ? (
+        <div style={{ textAlign: "center", padding: "40px 16px", color: "var(--text-2)", fontSize: 14 }}>
+          <p style={{ fontSize: 32, margin: "0 0 8px" }}>🔎</p>
+          No hay promos que coincidan.{" "}
+          <button
+            onClick={() => { setQuery(""); setActiveFilter(undefined); }}
+            style={{ background: "none", border: "none", color: "var(--primary)", fontWeight: 700, fontSize: 14, cursor: "pointer", padding: 0 }}
+          >
+            Ver todas
+          </button>
+        </div>
       ) : (
         <div style={{
           background: "var(--bg-card)",
           border: "1px solid var(--border)",
-          borderRadius: 16,
+          borderRadius: "var(--r-lg)",
           padding: "32px 24px",
           textAlign: "center",
         }}>
           <p style={{ fontSize: 36, marginBottom: 10 }}>🤖</p>
-          <p style={{ fontFamily: "var(--font-syne), sans-serif", fontWeight: 700, fontSize: 16, color: "var(--text-1)", margin: "0 0 6px" }}>
+          <p style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 16, color: "var(--text-1)", margin: "0 0 6px" }}>
             Buscando promos nuevas…
           </p>
           <p style={{ color: "var(--text-3)", fontSize: 13, lineHeight: 1.5 }}>

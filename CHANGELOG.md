@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — Sprint 5 — Perfil, notificaciones y bots
 
+### Added (Diseño — tokens y nueva tarjeta de promo, benchmark La Cuponera D1–D3)
+- `frontend/src/app/globals.css` — tokens de diseño: un color por función (`--money` amarillo para el beneficio, `--raffle` violeta, `--free` verde, `--urgent` rojo, `--warn` ámbar), 4 radios (`--r-sm/md/lg/pill`) y escala de espaciado de 4 px (`--s1`…`--s6`)
+- `frontend/src/components/ui/` — `BenefitPill` (beneficio en una línea y tamaño fijo: `2 €`, `50%`, `GRATIS`, `SORTEO`), `ExpiryChip` (gris / ámbar ≤ 7 días / rojo hoy-mañana) y `Chip` (filtro con contador, 36 px de alto)
+- `frontend/src/components/PromoCard.tsx` — tarjeta nueva: avatar con color de marca, marca + título + condición, chip de caducidad, nº de tickets si pide más de uno y beneficio protagonista; toda la tarjeta abre la web de la promo
+- `frontend/src/lib/promoDisplay.ts` — lógica de presentación sin React (beneficio a partir de tipo y texto del premio, urgencia de caducidad, color estable por marca, búsqueda sin tildes) con 5 tests en `frontend/tests/promoDisplay.test.mjs` (`npm test`, `node:test`, sin dependencias nuevas)
+- CI — job `frontend` (`npm test` + `tsc --noEmit`)
+
+### Changed (Diseño — página /promos)
+- Cabecera compacta y fija al hacer scroll: título con número de promos, «+ Sugerir» como botón pequeño, buscador y chips `Todas · Terminan pronto · Descuento · Gratis · Sorteos` con contador
+- Las promos se piden una vez y se filtran y buscan en el cliente; orden por fecha de fin (las que caducan antes, primero)
+- Skeletons en lugar de «Cargando promos…», estado «sin resultados» con «Ver todas»; 1 columna en móvil y 2 en escritorio
+- `--text-3` pasa de `#8890AA` (~3:1) a `#687089` (≥ 4,5:1 sobre blanco) para cumplir contraste AA
+
 ### Added (Documentación — F2 wireframes y plan de test)
 - `docs/F2-ux-ui/wireframes.md` — wireframes de baja fidelidad de los dos flujos clave (participación asistida A1–A4 y seguimiento de cobros B1–B3), con rutas propuestas, reglas de negocio de cada pantalla y notas de comportamiento; lienzo navegable en https://claude.ai/artifact/3zGTXiARv1dubV656GxuxF (aprobado por David el 20/12/2026)
 - `docs/F2-ux-ui/ia-flujos.md` — mapa de la app con la nueva pestaña **Cobros** (Ajustes pasa a Perfil) y los flujos de participar y cobrar

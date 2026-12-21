@@ -15,7 +15,38 @@
 
     --text-1: #12163A;
     --text-2: #4A5070;
-    --text-3: #8890AA;
+    --text-3: #687089; /* antes #8890AA (~3:1); ahora ≥ 4.5:1 sobre blanco */
+
+    /* ── Tokens de diseño (benchmark D1) ─────────────────────────────
+       Un color por función: índigo = acción, amarillo = dinero,
+       violeta = sorteo, verde = gratis, rojo = urgencia. */
+    --money: #FACC15;
+    --money-ink: #1A1A1A;
+    --raffle: #7C3AED;
+    --raffle-soft: #F3E8FF;
+    --free: #059669;
+    --free-soft: #D1FAE5;
+    --urgent: #E11D48;
+    --urgent-soft: #FFE4E6;
+    --warn: #B45309;
+    --warn-soft: #FEF3C7;
+    --primary-soft: #EEF2FF;
+
+    /* Radios: solo 4 valores */
+    --r-sm: 8px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --r-pill: 999px;
+
+    /* Espaciado base 4px */
+    --s1: 4px;
+    --s2: 8px;
+    --s3: 12px;
+    --s4: 16px;
+    --s5: 24px;
+    --s6: 32px;
+
+    --font-display: var(--font-syne), system-ui, sans-serif;
 
     --nav-h: 72px;
     --shadow-sm: 0 2px 8px rgba(18,22,58,.06);
@@ -29,3 +60,32 @@
     -webkit-font-smoothing: antialiased;
   }
 }
+
+/* ── /promos (benchmark D2–D3) ─────────────────────────────────── */
+.promos-page { padding: 0 var(--s4) var(--s5); max-width: 480px; margin: 0 auto; }
+.promos-sticky {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+  padding: var(--s4) 0 var(--s3);
+  margin-bottom: var(--s2);
+}
+.chips-row { display: flex; gap: var(--s2); overflow-x: auto; scrollbar-width: none; margin: 0 calc(-1 * var(--s4)); padding: 0 var(--s4); }
+.chips-row::-webkit-scrollbar { display: none; }
+.promos-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+.promo-skeleton {
+  height: 112px; border-radius: var(--r-md);
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--bg-card) 50%, var(--bg-subtle) 75%);
+  background-size: 200% 100%;
+  animation: promo-shimmer 1.2s ease-in-out infinite;
+}
+@keyframes promo-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (prefers-reduced-motion: reduce) { .promo-skeleton { animation: none; } }
+@media (min-width: 768px) {
+  .promos-page { max-width: 1000px; padding-top: var(--s2); }
+  .promos-sticky { top: 64px; }
+  .promos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+}
+.promo-card { transition: transform .12s ease, box-shadow .12s ease; }
+.promo-card:hover { box-shadow: var(--shadow-md) !important; }
+.promo-card:active { transform: scale(.99); }
+.promo-card:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
