@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — Sprint 5 — Perfil, notificaciones y bots
 
+### Added (Diseño — ficha de promo `/promos/[id]`, benchmark D4)
+- `backend/app/api/promos.py` — `GET /promos/{id}` (`PromoDetailOut` = listado + `legal_summary`; 404 si no existe) con 3 tests en `tests/test_promos.py`
+- `frontend/src/app/(dashboard)/promos/[id]/` — ficha: hero con el color de la marca (volver y compartir), tarjeta resumen solapada con beneficio grande, caducidad y validez, resumen «Qué comprar · Qué consigues · Plazo», pasos numerados (participación asistida, ADR-P01), acordeones Descripción / Requisitos / Bases legales resumidas, promos relacionadas (misma marca y luego mismo tipo) y estado «No encontramos esta promo»
+- Botón fijo abajo: «📷 Subir ticket» (a `/tickets`) + «Web oficial ↗»; en sorteos y promos sin ticket, «Participar en la web ↗». En móvil queda encima de la barra de navegación sin tapar contenido
+- `frontend/src/lib/promoDisplay.ts` — `formatValidity`, `getSteps` y `relatedPromos` con 3 tests más (8 en total)
+
+### Changed (Diseño — navegación)
+- `PromoCard` abre la ficha `/promos/[id]` en lugar de la web externa
+- `DashboardShell` — la barra superior y la inferior van dentro de `<Suspense>`: con Cache Components, `usePathname()` suspende en rutas con parámetros y sin ello el build falla
+
 ### Security (Frontend — dependencias)
 - `next` 16.4.0 → **16.4.6**: corrige los avisos críticos de 16.0.0–16.4.4 (RCE en la optimización de imágenes con SVG y en `use cache`, DoS con Server Actions, fugas de caché y de cookies HttpOnly). Versión de parche dentro de 16.4, sin cambios de API
 - `npm audit fix`: `follow-redirects` 1.16.3 (vía axios, aviso alto) y `semver` 7.8.6 (vía sharp, aviso moderado). `npm audit` queda en 0 vulnerabilidades

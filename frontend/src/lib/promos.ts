@@ -25,6 +25,15 @@ export async function fetchPromos(promo_type?: PromoType): Promise<Promo[]> {
   return data;
 }
 
+export interface PromoDetail extends Promo {
+  legal_summary: string | null;
+}
+
+export async function fetchPromo(id: number | string): Promise<PromoDetail> {
+  const { data } = await api.get<PromoDetail>(`/promos/${id}`);
+  return data;
+}
+
 export interface SubmitPromoResult {
   source_id: number;
   url: string;

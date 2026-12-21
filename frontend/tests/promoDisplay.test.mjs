@@ -43,3 +43,31 @@ test("búsqueda sin tildes ni mayúsculas", () => {
   assert.equal(matchesQuery(promo, "fairy"), false);
   assert.equal(matchesQuery(promo, "  "), true);
 });
+
+import { formatValidity, getSteps, relatedPromos } from "../src/lib/promoDisplay.ts";
+
+test("validez en texto", () => {
+  assert.equal(formatValidity("2026-10-01", "2027-01-31"), "Válida del 1 oct 2026 al 31 ene 2027");
+  assert.equal(formatValidity(null, "2027-01-31"), "Válida hasta 31 ene 2027");
+  assert.equal(formatValidity("2026-10-01", null), "Válida desde 1 oct 2026");
+  assert.equal(formatValidity(null, null), null);
+});
+
+test("pasos según tipo", () => {
+  assert.equal(getSteps({ promo_type: "purchase", requires_ticket: true, tickets_required: 1 })[1].startsWith("Sube la foto del ticket"), true);
+  assert.match(getSteps({ promo_type: "purchase", requires_ticket: true, tickets_required: 3 })[0], /3 tickets/);
+  assert.match(getSteps({ promo_type: "social", requires_ticket: false, tickets_required: null })[0], /web oficial/);
+  assert.equal(getSteps({ promo_type: "free", requires_ticket: true, tickets_required: null }).length, 3);
+});
+
+test("relacionadas: misma marca primero, luego mismo tipo, sin la actual", () => {
+  const a = { id: 1, brand: "Ariel", promo_type: "purchase" };
+  const all = [
+    a,
+    { id: 2, brand: "Fairy", promo_type: "purchase" },
+    { id: 3, brand: "ariel", promo_type: "social" },
+    { id: 4, brand: "Danone", promo_type: "free" },
+  ];
+  assert.deepEqual(relatedPromos(a, all).map((p) => p.id), [3, 2]);
+  assert.deepEqual(relatedPromos(a, all, 1).map((p) => p.id), [3]);
+});

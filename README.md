@@ -112,6 +112,7 @@ premai2/
 | GET | `/tickets/{id}` | Bearer | Get ticket detail (includes matched promo) |
 | POST | `/tickets/{id}/feedback` | Bearer | Submit 👍/👎 OCR accuracy feedback |
 | GET | `/promos/` | Bearer | List active promos (`?promo_type=social|free|purchase`) |
+| GET | `/promos/{id}` | Bearer | Promo detail incl. `legal_summary` (404 if not found) |
 | POST | `/promo-sources/submit` | Bearer | Submit a promo URL for AI analysis |
 | GET / PATCH | `/users/me` | Bearer | Current user profile / update `full_name` |
 | GET / PATCH | `/users/me/preferences` | Bearer | Promo types, brands and digest settings (defaults created on first read) |
@@ -153,7 +154,7 @@ npx tsc --noEmit
 
 ### Frontend design tokens
 
-`frontend/src/app/globals.css` defines the design tokens (from the La Cuponera benchmark): one colour per meaning (`--primary` action, `--money` yellow for the benefit, `--raffle` violet, `--free` green, `--urgent` red), 4 radii (`--r-sm/md/lg/pill`) and a 4px spacing scale (`--s1`…`--s6`). Reusable pieces live in `frontend/src/components/ui/` (`Chip`, `BenefitPill`, `ExpiryChip`) and `frontend/src/components/PromoCard.tsx`; display logic (benefit label, expiry urgency, brand colour, accent-insensitive search) is in `frontend/src/lib/promoDisplay.ts`.
+`frontend/src/app/globals.css` defines the design tokens (from the La Cuponera benchmark): one colour per meaning (`--primary` action, `--money` yellow for the benefit, `--raffle` violet, `--free` green, `--urgent` red), 4 radii (`--r-sm/md/lg/pill`) and a 4px spacing scale (`--s1`…`--s6`). Reusable pieces live in `frontend/src/components/ui/` (`Chip`, `BenefitPill`, `ExpiryChip`) and `frontend/src/components/PromoCard.tsx` (opens the promo page `/promos/[id]`, with a fixed «Subir ticket» button); display logic (benefit label, expiry urgency, brand colour, accent-insensitive search) is in `frontend/src/lib/promoDisplay.ts`.
 
 ## Roadmap
 
@@ -163,7 +164,7 @@ npx tsc --noEmit
 | ✅ 2 | OCR Agent — ticket ingestion, mobile-first UI, integration tests |
 | ✅ 3 (3.1–3.7) | Promo Scraper + OCR Match + Ticket Detail + PII Sanitization + Discovery Agent |
 | ✅ 4 | PromoType enum + legal_summary + GET /promos endpoint + Promos page with filters + `npm run dev` |
-| 🚧 5 | User preferences (5.1 ✅) · confetti celebration when a ticket matches a promo ✅ · design tokens + new promo card ✅ → profile + participations → daily email digest → Telegram bot → Google OAuth |
+| 🚧 5 | User preferences (5.1 ✅) · confetti celebration when a ticket matches a promo ✅ · design tokens + new promo card + promo page ✅ → profile + participations → daily email digest → Telegram bot → Google OAuth |
 | ⏸ — | Auto-participation with Playwright — **blocked by ADR-P01** (assisted participation recommended; see `docs/F1-producto/mvp-roadmap.md`) |
 | 6 | Reports & notifications |
 | 7 | Observability & security |

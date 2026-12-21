@@ -97,3 +97,56 @@ export function matchesQuery(
   if (!q) return true;
   return norm(`${promo.title} ${promo.brand ?? ""} ${promo.prize_description ?? ""}`).includes(q);
 }
+
+const MONTHS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+
+function shortDate(iso: string): string {
+  // Fechas "YYYY-MM-DD" del backend: se leen como fecha local, sin desfase horario
+  const [y, m, d] = iso.slice(0, 10).split("-").map(Number);
+  return `${d} ${MONTHS[m - 1]} ${y}`;
+}
+
+/** "Válida del 1 oct 2026 al 31 ene 2027", "Válida hasta 31 ene 2027" o null. */
+export function formatValidity(start: string | null, end: string | null): string | null {
+  if (start && end) return `Válida del ${shortDate(start)} al ${shortDate(end)}`;
+  if (end) return `Válida hasta ${shortDate(end)}`;
+  if (start) return `Válida desde ${shortDate(start)}`;
+  return null;
+}
+
+interface StepsInput {
+  promo_type: "social" | "free" | "purchase" | null;
+  requires_ticket: boolean;
+  tickets_required: number | null;
+}
+
+/** Pasos numerados en lenguaje llano para la ficha (participación asistida, ADR-P01). */
+export function getSteps(promo: StepsInput): string[] {
+  if (promo.promo_type === "social" || !promo.requires_ticket) {
+    return [
+      "Abre la web oficial de la promo",
+      "Completa el formulario o la acción que piden (los datos los tienes en tu perfil)",
+      "Vuelve y márcala como enviada para que te avisemos del resultado",
+    ];
+  }
+  const n = promo.tickets_required && promo.tickets_required > 1 ? promo.tickets_required : 1;
+  return [
+    n > 1 ? `Compra los productos que entran (${n} tickets)` : "Compra el producto que entra en la promo",
+    "Sube la foto del ticket a PremAI2: lo leemos y comprobamos que vale",
+    "Te preparamos los datos y participas en la web oficial en un minuto",
+  ];
+}
+
+/** Promos relacionadas: misma marca primero, luego mismo tipo; sin la actual. */
+export function relatedPromos<T extends { id: number; brand: string | null; promo_type: string | null }>(
+  current: T,
+  all: T[],
+  max = 4,
+): T[] {
+  const others = all.filter((p) => p.id !== current.id);
+  const sameBrand = current.brand
+    ? others.filter((p) => p.brand?.toLowerCase() === current.brand!.toLowerCase())
+    : [];
+  const sameType = others.filter((p) => !sameBrand.includes(p) && p.promo_type === current.promo_type);
+  return [...sameBrand, ...sameType].slice(0, max);
+}

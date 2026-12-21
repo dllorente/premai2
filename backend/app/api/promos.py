@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -45,3 +45,21 @@ async def list_promos(
     q = q.limit(limit)
     result = await db.execute(q)
     return list(result.scalars().all())
+
+
+class PromoDetailOut(PromoOut):
+    """Ficha de una promo: todo lo del listado más el resumen de las bases legales."""
+
+    legal_summary: str | None
+
+
+@router.get("/{promo_id}", response_model=PromoDetailOut)
+async def get_promo(
+    promo_id: int,
+    db: AsyncSession = Depends(get_db),
+    _: User = Depends(get_current_user),
+) -> Promotion:
+    promo = await db.get(Promotion, promo_id)
+    if promo is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Promo not found")
+    return promo

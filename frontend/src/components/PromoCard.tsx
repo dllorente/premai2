@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Promo } from "@/lib/promos";
 import { brandColor, getBenefit, getExpiry } from "@/lib/promoDisplay";
 import BenefitPill from "./ui/BenefitPill";
@@ -6,7 +7,7 @@ import ExpiryChip from "./ui/ExpiryChip";
 /**
  * Tarjeta de promo (benchmark D2): avatar de marca, marca + título y condición
  * arriba; chip de caducidad y beneficio protagonista abajo. Toda la tarjeta
- * abre la web de la promo (cuando exista la ficha /promos/[id] irá allí).
+ * abre la ficha /promos/[id].
  */
 export default function PromoCard({ promo, now }: { promo: Promo; now?: Date }) {
   const benefit = getBenefit(promo);
@@ -19,11 +20,9 @@ export default function PromoCard({ promo, now }: { promo: Promo; now?: Date }) 
   const tickets = promo.tickets_required && promo.tickets_required > 1 ? promo.tickets_required : null;
 
   return (
-    <a
-      href={promo.participation_url}
-      target="_blank"
-      rel="noopener noreferrer"
-      aria-label={`${promo.brand ? promo.brand + ": " : ""}${promo.title} — ${benefit.label}. Abrir web de la promo`}
+    <Link
+      href={`/promos/${promo.id}`}
+      aria-label={`${promo.brand ? promo.brand + ": " : ""}${promo.title} — ${benefit.label}. Ver ficha`}
       className="promo-card"
       style={{
         textDecoration: "none",
@@ -107,7 +106,7 @@ export default function PromoCard({ promo, now }: { promo: Promo; now?: Date }) 
           </p>
         )}
         </div>
-        <span aria-hidden style={{ color: "var(--text-3)", fontSize: 16, lineHeight: 1 }}>↗</span>
+        <span aria-hidden style={{ color: "var(--text-3)", fontSize: 22, lineHeight: 1 }}>›</span>
       </div>
 
       {/* Fila inferior: urgencia a la izquierda, beneficio protagonista a la derecha */}
@@ -119,6 +118,6 @@ export default function PromoCard({ promo, now }: { promo: Promo; now?: Date }) 
         <span style={{ flex: 1 }} />
         <BenefitPill benefit={benefit} />
       </div>
-    </a>
+    </Link>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { Suspense } from "react";
 import { usePathname } from "next/navigation";
 import BottomNav from "@/components/BottomNav";
 
@@ -78,7 +79,10 @@ export default function DashboardShell({
     <>
       {/* Desktop top nav — hidden on mobile via CSS */}
       <div className="desktop-only">
-        <TopNav />
+        {/* usePathname() suspende en rutas con parámetros (p. ej. /promos/[id]) */}
+        <Suspense fallback={<div style={{ height: 64 }} />}>
+          <TopNav />
+        </Suspense>
       </div>
 
       <main
@@ -93,7 +97,9 @@ export default function DashboardShell({
 
       {/* Mobile bottom nav — hidden on desktop via CSS */}
       <div className="mobile-only">
-        <BottomNav />
+        <Suspense fallback={<div style={{ height: "var(--nav-h)" }} />}>
+          <BottomNav />
+        </Suspense>
       </div>
 
       <style>{`
