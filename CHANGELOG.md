@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] — Sprint 5 — Perfil, notificaciones y bots
 
+### Security (Frontend — dependencias)
+- `next` 16.4.0 → **16.4.6**: corrige los avisos críticos de 16.0.0–16.4.4 (RCE en la optimización de imágenes con SVG y en `use cache`, DoS con Server Actions, fugas de caché y de cookies HttpOnly). Versión de parche dentro de 16.4, sin cambios de API
+- `npm audit fix`: `follow-redirects` 1.16.3 (vía axios, aviso alto) y `semver` 7.8.6 (vía sharp, aviso moderado). `npm audit` queda en 0 vulnerabilidades
+
 ### Added (Diseño — tokens y nueva tarjeta de promo, benchmark La Cuponera D1–D3)
 - `frontend/src/app/globals.css` — tokens de diseño: un color por función (`--money` amarillo para el beneficio, `--raffle` violeta, `--free` verde, `--urgent` rojo, `--warn` ámbar), 4 radios (`--r-sm/md/lg/pill`) y escala de espaciado de 4 px (`--s1`…`--s6`)
 - `frontend/src/components/ui/` — `BenefitPill` (beneficio en una línea y tamaño fijo: `2 €`, `50%`, `GRATIS`, `SORTEO`), `ExpiryChip` (gris / ámbar ≤ 7 días / rojo hoy-mañana) y `Chip` (filtro con contador, 36 px de alto)
